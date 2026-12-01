@@ -10,7 +10,7 @@
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F4F4F1;--surface:#FFFFFF;--ink:#1B2220;--muted:#56615C;--line:#D9DDD6;--accent:#2C47D6;--accent-ink:#FFFFFF;--sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.22,1,.36,1);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme="dark"]{--bg:#14191B;--surface:#1B2225;--ink:#E7ECE9;--muted:#9BA7A1;--line:#2D373A;--accent:#8C9DFF;--accent-ink:#10153A;color-scheme:dark}
@@ -97,6 +97,74 @@ a{color:var(--accent);text-underline-offset:3px}
 @media (max-width:560px){.hl-grid{grid-template-columns:1fr;gap:24px;margin-bottom:48px}.skills div{grid-template-columns:1fr;gap:4px}}
 .sec-title{padding:64px 0 28px;border-top:1px solid var(--line)}
 .sec-title h2{font-size:clamp(28px,3.2vw,36px);letter-spacing:-.01em;margin:0;font-weight:600}
+.sec-title.fx{position:relative;overflow:hidden;border-top:0;padding:56px 0 60px}
+.sec-title.fx h2{line-height:1;font-weight:800;letter-spacing:-.03em;position:relative;z-index:1}
+/* games: bright paper sky */
+.games-h{--cl:#FFFFFF;--str:rgba(30,52,64,.28);background:#CDEBFA}
+:root[data-theme="dark"] .games-h{--cl:#2B3C5C;--str:rgba(255,255,255,.16);background:#16233A}
+.sec-title.games-h h2{font-family:"Lilita One","Schibsted Grotesk",sans-serif;font-weight:400;letter-spacing:.01em;font-size:clamp(56px,7.2vw,96px)}
+.sky{position:absolute;inset:0;pointer-events:none}
+.sky .cl{position:absolute;left:var(--x);top:var(--y);font-size:calc(var(--s)*10px);width:12em;height:3.4em;background:var(--cl);border-radius:999px;transform-origin:50% -15em;box-shadow:0 4px 0 rgba(30,52,64,.07)}
+.sky .cl::before{content:"";position:absolute;left:2.2em;bottom:1.4em;width:4.6em;height:4.6em;background:var(--cl);border-radius:50%;box-shadow:3.4em .8em 0 -.6em var(--cl)}
+.sky .cl::after{content:"";position:absolute;left:50%;bottom:5.8em;width:1.5px;height:240px;background:var(--str)}
+.g-title{display:flex;align-items:center;gap:20px}
+.g-title .l{display:inline-block;position:relative;top:var(--dy,0);rotate:var(--rot,0deg);color:#FFD43B;-webkit-text-stroke:.075em #E2452B;paint-order:stroke fill;text-shadow:0 .1em 0 #9E2A18,0 .18em .22em rgba(20,40,60,.22);transition:transform 200ms var(--ease)}
+.g-title .l:nth-child(1){--rot:-7deg}.g-title .l:nth-child(2){--rot:5deg;--dy:-.06em}.g-title .l:nth-child(3){--rot:-3deg;--dy:.03em}.g-title .l:nth-child(4){--rot:6deg;--dy:-.04em}.g-title .l:nth-child(5){--rot:-5deg;--dy:.02em}
+.g-title .l:hover{transform:translateY(-.14em) rotate(-5deg) scale(1.06,.96)}
+.g-title .plane{width:clamp(64px,8vw,110px);height:auto;transform:rotate(-6deg);filter:drop-shadow(0 8px 10px rgba(20,40,60,.22));transition:transform 260ms var(--ease)}
+.g-title:hover .plane{transform:translate(8px,-6px) rotate(-14deg)}
+.sec-title.armed .l,.sec-title.armed .plane{opacity:0}
+.sec-title.armed.in .l{opacity:1;animation:letterpop 440ms cubic-bezier(.3,1.35,.5,1) calc(var(--i)*45ms) backwards,bob 2.4s ease-in-out calc(.7s + var(--i)*180ms) infinite}
+.sec-title.armed.in .plane{opacity:1;animation:planefly 650ms var(--ease) 250ms backwards,hover 3s ease-in-out 1s infinite}
+.sec-title.armed.in .cl{animation:sway var(--d) ease-in-out infinite}
+@keyframes letterpop{0%{opacity:0;transform:translateY(-.7em) scale(.8,1.3) rotate(-10deg)}55%{opacity:1;transform:translateY(.05em) scale(1.12,.84)}78%{transform:translateY(-.04em) scale(.96,1.05)}100%{opacity:1;transform:none}}
+@keyframes planefly{0%{opacity:0;transform:translate(-50vw,40px) rotate(-18deg)}60%{opacity:1}100%{opacity:1;transform:rotate(-6deg)}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -.07em}}
+@keyframes hover{0%,100%{translate:0 0;rotate:0deg}50%{translate:5px -9px;rotate:-4deg}}
+@keyframes sway{0%,100%{rotate:-2deg}50%{rotate:2deg}}
+@media (max-width:600px){.sky .cl:nth-child(2),.sky .cl:nth-child(4){display:none}}
+/* tools: Unity scene view */
+.tools-h{--T:2.4s;--D:.6s;background:#1E2224 linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/32px 32px;color:#ECEFEE}
+.tools-h::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/32px 32px;pointer-events:none}
+:root[data-theme="dark"] .tools-h{background-color:#181B1D}
+.tools-h .wrap{display:flex;align-items:center;justify-content:space-between;gap:40px 48px;flex-wrap:wrap}
+.tools-h h2{font-size:clamp(40px,5.2vw,68px);color:#ECEFEE}
+.t-title .fit{position:relative;display:inline-block;padding:.1em .28em;margin-left:-.28em}
+.t-title .box{position:absolute;inset:0;border:2px solid #F39C3A;pointer-events:none}
+.t-title .box i{position:absolute;width:10px;height:10px;margin:-6px 0 0 -6px;background:#1E2224;border:2px solid #F39C3A;transition:scale 200ms var(--ease)}
+.t-title .box .a{left:0;top:0}.t-title .box .b{left:50%;top:0}.t-title .box .c{left:100%;top:0}.t-title .box .d{left:0;top:50%}.t-title .box .e{left:100%;top:50%}.t-title .box .f{left:0;top:100%}.t-title .box .g{left:50%;top:100%}.t-title .box .h{left:100%;top:100%}
+.t-title .tag{position:absolute;left:-2px;bottom:calc(100% + 8px);padding:4px 7px;border-radius:3px;background:#F39C3A;color:#1A1E1F;font-size:11px;font-weight:700;line-height:1;letter-spacing:0;white-space:nowrap}
+.tl{position:relative;width:min(440px,100%);padding:10px 12px 12px;background:#26292B;border:1px solid #3A3F42;border-radius:10px;box-shadow:0 18px 36px -22px rgba(0,0,0,.7)}
+.tl-ruler{height:12px;margin-bottom:6px;background:repeating-linear-gradient(90deg,#5B6266 0 1px,transparent 1px 11px) 0 100%/100% 5px no-repeat,repeating-linear-gradient(90deg,#7C8488 0 1px,transparent 1px 55px) 0 100%/100% 10px no-repeat}
+.tr{position:relative;height:22px;margin-top:4px;background:#2E3234;border-radius:3px}
+.tr b{position:absolute;top:2px;bottom:2px;left:var(--a);width:var(--w);padding:0 7px;border-radius:3px;background:var(--c);color:#fff;font-size:11px;font-weight:600;line-height:18px;white-space:nowrap;overflow:hidden;transform-origin:left center}
+.tl .ph{position:absolute;inset:6px 12px;pointer-events:none;background:linear-gradient(#F4F6F5,#F4F6F5) no-repeat 0 0/2px 100%}
+.sec-title.armed .box,.sec-title.armed .tl{opacity:0}
+.sec-title.armed .box i{scale:0}
+.sec-title.armed .tl{translate:0 12px}
+.sec-title.armed .tr b{scale:0 1}
+.sec-title.armed .tl .ph{opacity:0}
+.sec-title.armed.in .fit{animation:tlFade var(--T) linear var(--D) infinite both,tlSlide var(--T) linear var(--D) infinite both,tlPunch var(--T) linear var(--D) infinite both}
+.sec-title.armed.in .box{opacity:1;animation:tlWiden var(--T) linear var(--D) infinite both}
+.sec-title.armed.in .tr:nth-child(2) b{animation:c0 var(--T) linear var(--D) infinite}
+.sec-title.armed.in .tr:nth-child(3) b{animation:c1 var(--T) linear var(--D) infinite}
+.sec-title.armed.in .tr:nth-child(4) b{animation:c2 var(--T) linear var(--D) infinite}
+.sec-title.armed.in .tr:nth-child(5) b{animation:c3 var(--T) linear var(--D) infinite}
+.sec-title.armed.in .box i{scale:1;transition:scale 220ms cubic-bezier(.3,1.4,.5,1) calc(300ms + var(--k)*30ms)}
+.sec-title.armed.in .tl{opacity:1;translate:0 0;transition:opacity 300ms var(--ease) 120ms,translate 300ms var(--ease) 120ms}
+.sec-title.armed.in .tr b{scale:1 1;transition:scale 300ms var(--ease) calc(220ms + var(--j)*60ms)}
+.sec-title.armed.in .tl .ph{opacity:1;transition:opacity 300ms var(--D);animation:play var(--T) linear var(--D) infinite}
+/* clip windows match the bars: Fade in 0-30%, Slide up 12-50%, Widen 44-70%, Punch 66-96% */
+@keyframes tlFade{0%{opacity:.2;animation-timing-function:cubic-bezier(.22,1,.36,1)}30%,100%{opacity:1}}
+@keyframes tlSlide{0%,12%{translate:0 .22em;animation-timing-function:cubic-bezier(.22,1,.36,1)}50%,100%{translate:0 0}}
+@keyframes tlWiden{0%,44%{inset:0;animation-timing-function:cubic-bezier(.22,1,.36,1)}70%,100%{inset:-4px -22px}}
+@keyframes tlPunch{0%,66%{scale:1;animation-timing-function:ease-out}72%{scale:1.09;animation-timing-function:ease-in-out}80%{scale:.96}87%{scale:1.03}96%,100%{scale:1}}
+@keyframes c0{0%,29.9%{box-shadow:inset 0 0 0 2px #fff}30%,100%{box-shadow:none}}
+@keyframes c1{0%,11.9%{box-shadow:none}12%,49.9%{box-shadow:inset 0 0 0 2px #fff}50%,100%{box-shadow:none}}
+@keyframes c2{0%,43.9%{box-shadow:none}44%,69.9%{box-shadow:inset 0 0 0 2px #fff}70%,100%{box-shadow:none}}
+@keyframes c3{0%,65.9%{box-shadow:none}66%,95.9%{box-shadow:inset 0 0 0 2px #fff}96%,100%{box-shadow:none}}
+@keyframes play{from{background-position:0 0}to{background-position:100% 0}}
+
 /* game bands */
 .game{position:relative;overflow:hidden;background:var(--g-bg);color:var(--g-ink);padding:84px 0 64px}
 .g-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
@@ -123,11 +191,11 @@ a{color:var(--accent);text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){.play,.play span,.btn,.theme,.hl-item,.shot img,.st{transition:none}}
 .art video.trailer{position:absolute;inset:0;z-index:1;width:100%;height:100%;border-radius:20px;background:#000;object-fit:cover}
 .tool .art .key{aspect-ratio:auto;height:auto;object-fit:fill}
-.rv{opacity:0;transform:translateY(14px);transition:opacity 480ms var(--ease),transform 480ms var(--ease);transition-delay:calc(var(--i,0)*60ms)}
+.rv{opacity:0;transform:translateY(12px);transition:opacity 300ms var(--ease),transform 300ms var(--ease);transition-delay:calc(var(--i,0)*35ms)}
 .rv.in{opacity:1;transform:none}
 .st{transition:transform 240ms var(--ease)}
 .st.js{opacity:0}
-.st.js.in{opacity:1;animation:stpop 560ms cubic-bezier(.3,1.3,.5,1) calc(var(--i,0)*90ms) backwards}
+.st.js.in{opacity:1;animation:stpop 400ms cubic-bezier(.3,1.3,.5,1) calc(var(--i,0)*55ms) backwards}
 @keyframes stpop{from{opacity:0;transform:rotate(var(--r,0deg)) scale(.55) translateY(12px)}to{opacity:1;transform:rotate(var(--r,0deg))}}
 .art:hover .st,.g-mid:hover .st.corner{transform:rotate(calc(var(--r,0deg) + 5deg)) translateY(-5px)}
 .art-shot::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent) no-repeat 0 0/22% 100%}
@@ -154,11 +222,8 @@ a{color:var(--accent);text-underline-offset:3px}
 .shot{display:block;padding:0;border:0;background:var(--g-surface);border-radius:12px;overflow:hidden;cursor:zoom-in}
 .shot img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:opacity 160ms var(--ease)}
 .shot:hover img{opacity:.88}
-details.more{margin-top:40px;border-top:1px solid var(--g-line);border-bottom:1px solid var(--g-line)}
-details.more summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;font-weight:600}
-details.more summary::-webkit-details-marker{display:none}
-details.more summary::after{content:"+";font-size:24px;line-height:1;font-weight:400;color:var(--g-accent)}
-details.more[open] summary::after{content:"−"}
+.more{margin-top:40px;border-top:1px solid var(--g-line);border-bottom:1px solid var(--g-line)}
+.more-h{margin:0;padding:20px 0 16px;font-size:18px;font-weight:700}
 .more-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;padding:4px 0 24px}
 .more-in h4{margin:0 0 8px;font-size:16px;font-weight:600}
 .more-in p{margin:0;color:var(--g-ink);opacity:.88;font-size:16px;max-width:60ch}
@@ -227,7 +292,7 @@ footer{padding:0 0 40px;color:var(--muted);font-size:14px}
 </div>
 </div></section>
 
-<div class="sec-title" id="work"><div class="wrap"><h2>Games</h2></div></div>
+<div class="sec-title fx games-h" id="work"><div class="sky" aria-hidden="true"><i class="cl" style="--x:58%;--y:26px;--s:1;--d:5.2s"></i><i class="cl" style="--x:74%;--y:78px;--s:0.8;--d:6.4s"></i><i class="cl" style="--x:88%;--y:20px;--s:0.66;--d:4.8s"></i><i class="cl" style="--x:44%;--y:86px;--s:0.5;--d:5.8s"></i></div><div class="wrap"><h2 class="g-title" aria-label="Games"><span class="lt" aria-hidden="true"><span class="l" style="--i:0">G</span><span class="l" style="--i:1">a</span><span class="l" style="--i:2">m</span><span class="l" style="--i:3">e</span><span class="l" style="--i:4">s</span></span><img class="plane" src="img/wi-plane.webp" alt="" aria-hidden="true"></h2></div></div>
 
 <section class="game" data-game="lm" id="little-mayor"><div class="wrap">
 <div class="g-top">
@@ -239,7 +304,7 @@ footer{padding:0 0 40px;color:var(--muted);font-size:14px}
 <div><ul class="pts"><li>A* pathfinding that prefers roads and never strands a resident</li><li>Resident AI driven by one priority-based decision ladder</li><li>Goods economy where cargo is never lost or sold twice</li><li>Custom URP outline renderer, cheap enough for WebGL</li></ul><p class="g-foot">Unity 6, C#, URP, HLSL, Cinemachine 3</p></div>
 <div class="shots"><div class="clip"><video src="clips/lm-1.mp4" muted loop playsinline preload="metadata" aria-label="Little Mayor gameplay clip 1"></video></div><div class="clip"><video src="clips/lm-2.mp4" muted loop playsinline preload="metadata" aria-label="Little Mayor gameplay clip 2"></video></div><button type="button" class="shot" data-full="img/lm-1.webp" aria-label="Little Mayor screenshot 1, open larger"><img src="img/lm-1.webp" alt="Little Mayor gameplay screenshot 1" loading="lazy"></button><button type="button" class="shot" data-full="img/lm-2.webp" aria-label="Little Mayor screenshot 2, open larger"><img src="img/lm-2.webp" alt="Little Mayor gameplay screenshot 2" loading="lazy"></button><button type="button" class="shot" data-full="img/lm-3.webp" aria-label="Little Mayor screenshot 3, open larger"><img src="img/lm-3.webp" alt="Little Mayor gameplay screenshot 3" loading="lazy"></button><button type="button" class="shot" data-full="img/lm-4.webp" aria-label="Little Mayor screenshot 4, open larger"><img src="img/lm-4.webp" alt="Little Mayor gameplay screenshot 4" loading="lazy"></button></div>
 <img class="st corner" src="img/lm-wiggles.webp" alt="" aria-hidden="true" style="--w:96px;--r:8deg" loading="lazy"></div>
-<details class="more"><summary>Read what I built in Little Mayor</summary><div class="more-in"><div><h4>Grid, placement and pathfinding</h4><p>I built the grid and map expansion, building placement with ghost previews and drag-painted roads, and a multi-pass A* that tries roads first, then grass, then the closest reachable tile. Search buffers are allocated once, so a path request creates no garbage.</p></div><div><h4>Resident AI</h4><p>Residents used to have eight decision paths that disagreed with each other. I replaced them with one state table and a priority-band ladder (roam, routine, errand, work, fun, rest, player command), so a lower-priority request can never interrupt a higher one.</p></div><div><h4>Goods economy</h4><p>Carriers haul goods to the nearest storage. Sell orders reserve stock nearest-first, and cargo is refunded or rerouted if a building is demolished mid-trip, so nothing is lost or sold twice.</p></div><div><h4>Rendering, feel and tools</h4><p>A URP RenderGraph outline using a separable distance transform (50 texture reads per pixel instead of 625), the orbit camera, the hand that places buildings, tween presets, an obstacle baker, custom Inspectors and an in-game debug console.</p></div></div></details>
+<div class="more"><h4 class="more-h">What I built in Little Mayor</h4><div class="more-in"><div><h4>Grid, placement and pathfinding</h4><p>I built the grid and map expansion, building placement with ghost previews and drag-painted roads, and a multi-pass A* that tries roads first, then grass, then the closest reachable tile. Search buffers are allocated once, so a path request creates no garbage.</p></div><div><h4>Resident AI</h4><p>Residents used to have eight decision paths that disagreed with each other. I replaced them with one state table and a priority-band ladder (roam, routine, errand, work, fun, rest, player command), so a lower-priority request can never interrupt a higher one.</p></div><div><h4>Goods economy</h4><p>Carriers haul goods to the nearest storage. Sell orders reserve stock nearest-first, and cargo is refunded or rerouted if a building is demolished mid-trip, so nothing is lost or sold twice.</p></div><div><h4>Rendering, feel and tools</h4><p>A URP RenderGraph outline using a separable distance transform (50 texture reads per pixel instead of 625), the orbit camera, the hand that places buildings, tween presets, an obstacle baker, custom Inspectors and an in-game debug console.</p></div></div></div>
 </div></section>
 <section class="game" data-game="wi" id="wing-it"><div class="wrap">
 <div class="g-top">
@@ -251,7 +316,7 @@ footer{padding:0 0 40px;color:var(--muted);font-size:14px}
 <div><ul class="pts"><li>Multi-phase boss framework used by both bosses</li><li>Attack sequencer designers edit in the Inspector</li><li>Pooled bullets and waves, co-op boss targeting</li><li>Six weapons and gamepad-friendly menus</li></ul><p class="g-foot">Unity 6, C#, URP, Input System, Cinemachine 3</p></div>
 <div class="shots"><div class="clip"><video src="clips/wi-1.mp4" muted loop playsinline preload="metadata" aria-label="WING-IT gameplay clip 1"></video></div><div class="clip"><video src="clips/wi-2.mp4" muted loop playsinline preload="metadata" aria-label="WING-IT gameplay clip 2"></video></div><button type="button" class="shot" data-full="img/wi-1.webp" aria-label="WING-IT screenshot 1, open larger"><img src="img/wi-1.webp" alt="WING-IT gameplay screenshot 1" loading="lazy"></button><button type="button" class="shot" data-full="img/wi-2.webp" aria-label="WING-IT screenshot 2, open larger"><img src="img/wi-2.webp" alt="WING-IT gameplay screenshot 2" loading="lazy"></button><button type="button" class="shot" data-full="img/wi-3.webp" aria-label="WING-IT screenshot 3, open larger"><img src="img/wi-3.webp" alt="WING-IT gameplay screenshot 3" loading="lazy"></button><button type="button" class="shot" data-full="img/wi-4.webp" aria-label="WING-IT screenshot 4, open larger"><img src="img/wi-4.webp" alt="WING-IT gameplay screenshot 4" loading="lazy"></button></div>
 <img class="st corner" src="img/wi-mortar.webp" alt="" aria-hidden="true" style="--w:96px;--r:-10deg" loading="lazy"></div>
-<details class="more"><summary>Read what I built in WING-IT</summary><div class="more-in"><div><h4>Boss framework</h4><p>A six-state boss controller (intro, phase 1, transition, phase 2, defeat) with separate health pools, an invulnerable transition, weak spots and materials that wear down with damage. Attack phases plug in through an interface, which I added when the second boss arrived.</p></div><div><h4>Attack sequencer</h4><p>Designers chain seven attack types in the Inspector: gatling patterns, punches, an aimed laser and minion summons. Attacks in one step run together, and warnings are timed so damage lands with the animation.</p></div><div><h4>Enemies and performance</h4><p>Minibosses share one base class with overridable attack hooks, minion waves are scripted, and bullets and waves come from object pools. Bosses target the closest or a random living player, so both co-op players get attention.</p></div><div><h4>Weapons, menus and animation</h4><p>Six weapons including homing rockets and an arcing mortar, gamepad navigation for five menu screens, and 48 boss and enemy animation clips and controllers set up in Unity.</p></div></div></details>
+<div class="more"><h4 class="more-h">What I built in WING-IT</h4><div class="more-in"><div><h4>Boss framework</h4><p>A six-state boss controller (intro, phase 1, transition, phase 2, defeat) with separate health pools, an invulnerable transition, weak spots and materials that wear down with damage. Attack phases plug in through an interface, which I added when the second boss arrived.</p></div><div><h4>Attack sequencer</h4><p>Designers chain seven attack types in the Inspector: gatling patterns, punches, an aimed laser and minion summons. Attacks in one step run together, and warnings are timed so damage lands with the animation.</p></div><div><h4>Enemies and performance</h4><p>Minibosses share one base class with overridable attack hooks, minion waves are scripted, and bullets and waves come from object pools. Bosses target the closest or a random living player, so both co-op players get attention.</p></div><div><h4>Weapons, menus and animation</h4><p>Six weapons including homing rockets and an arcing mortar, gamepad navigation for five menu screens, and 48 boss and enemy animation clips and controllers set up in Unity.</p></div></div></div>
 </div></section>
 <section class="game" data-game="zo" id="zero-one"><div class="wrap">
 <div class="g-top">
@@ -263,7 +328,7 @@ footer{padding:0 0 40px;color:var(--muted);font-size:14px}
 <div><ul class="pts"><li>Multi-gamepad co-op input with disconnect fallback</li><li>Steamworks.NET leaderboards and achievements</li><li>Character-swap mechanic built on object pooling</li><li>Builds for Windows, Steam Deck, macOS, Android and iOS</li></ul><p class="g-foot">Unity 6, C#, Input System, Cinemachine, Steamworks.NET</p></div>
 <div class="shots"><div class="clip"><video src="clips/zo-1.mp4" muted loop playsinline preload="metadata" aria-label="Zero One Protocol gameplay clip 1"></video></div><div class="clip"><video src="clips/zo-2.mp4" muted loop playsinline preload="metadata" aria-label="Zero One Protocol gameplay clip 2"></video></div><button type="button" class="shot" data-full="img/zo-1.webp" aria-label="Zero One Protocol screenshot 1, open larger"><img src="img/zo-1.webp" alt="Zero One Protocol gameplay screenshot 1" loading="lazy"></button><button type="button" class="shot" data-full="img/zo-2.webp" aria-label="Zero One Protocol screenshot 2, open larger"><img src="img/zo-2.webp" alt="Zero One Protocol gameplay screenshot 2" loading="lazy"></button><button type="button" class="shot" data-full="img/zo-3.webp" aria-label="Zero One Protocol screenshot 3, open larger"><img src="img/zo-3.webp" alt="Zero One Protocol gameplay screenshot 3" loading="lazy"></button><button type="button" class="shot" data-full="img/zo-4.webp" aria-label="Zero One Protocol screenshot 4, open larger"><img src="img/zo-4.webp" alt="Zero One Protocol gameplay screenshot 4" loading="lazy"></button></div>
 </div>
-<details class="more"><summary>Read what I built in Zero One Protocol</summary><div class="more-in"><div><h4>The first prototype</h4><p>I wrote the original logic-gate prototype (AND, OR, NOT, XOR, doors and boxes) that the puzzle system grew from, then stayed on the project for 15 months and 191 commits.</p></div><div><h4>Two-player input</h4><p>Each player is bound to the keyboard, one specific gamepad, or touch controls. If a gamepad disconnects, that player falls back to the keyboard and switches back when it returns.</p></div><div><h4>The Converter</h4><p>Swaps a player between Zero and One by activating a pre-made copy of the other character with all input settings carried over, snapped to the ground before input turns on. Nothing is created mid-level and nobody falls through the floor.</p></div><div><h4>Steam and platforms</h4><p>Leaderboards for 15 levels plus total time (global, nearby and friends) and achievements, with scores queued until Steam finds the board. Build profiles for five platforms, a Steam Deck jump debounce and 120 Hz input polling on macOS.</p></div></div></details>
+<div class="more"><h4 class="more-h">What I built in Zero One Protocol</h4><div class="more-in"><div><h4>The first prototype</h4><p>I wrote the original logic-gate prototype (AND, OR, NOT, XOR, doors and boxes) that the puzzle system grew from, then stayed on the project for 15 months and 191 commits.</p></div><div><h4>Two-player input</h4><p>Each player is bound to the keyboard, one specific gamepad, or touch controls. If a gamepad disconnects, that player falls back to the keyboard and switches back when it returns.</p></div><div><h4>The Converter</h4><p>Swaps a player between Zero and One by activating a pre-made copy of the other character with all input settings carried over, snapped to the ground before input turns on. Nothing is created mid-level and nobody falls through the floor.</p></div><div><h4>Steam and platforms</h4><p>Leaderboards for 15 levels plus total time (global, nearby and friends) and achievements, with scores queued until Steam finds the board. Build profiles for five platforms, a Steam Deck jump debounce and 120 Hz input polling on macOS.</p></div></div></div>
 </div></section>
 <section class="game" data-game="tt" id="ice-tea"><div class="wrap">
 <div class="g-top">
@@ -275,10 +340,10 @@ footer{padding:0 0 40px;color:var(--muted);font-size:14px}
 <div><ul class="pts"><li>Demand model driven by weather, price, popularity and ads</li><li>NavMesh customers who queue, check prices and react</li><li>Trash-combo mechanic that triggers customer rushes</li><li>Balancing tool that scored all 1,400 recipe combinations</li></ul><p class="g-foot">Unity 6, C#, NavMesh, Timeline, DOTween</p></div>
 <div class="shots"><div class="clip"><video src="clips/tt-1.mp4" muted loop playsinline preload="metadata" aria-label="Ice Tea Tycoon gameplay clip 1"></video></div><div class="clip"><video src="clips/tt-2.mp4" muted loop playsinline preload="metadata" aria-label="Ice Tea Tycoon gameplay clip 2"></video></div><button type="button" class="shot" data-full="img/tt-1.webp" aria-label="Ice Tea Tycoon screenshot 1, open larger"><img src="img/tt-1.webp" alt="Ice Tea Tycoon gameplay screenshot 1" loading="lazy"></button><button type="button" class="shot" data-full="img/tt-2.webp" aria-label="Ice Tea Tycoon screenshot 2, open larger"><img src="img/tt-2.webp" alt="Ice Tea Tycoon gameplay screenshot 2" loading="lazy"></button><button type="button" class="shot" data-full="img/tt-3.webp" aria-label="Ice Tea Tycoon screenshot 3, open larger"><img src="img/tt-3.webp" alt="Ice Tea Tycoon gameplay screenshot 3" loading="lazy"></button><button type="button" class="shot" data-full="img/tt-4.webp" aria-label="Ice Tea Tycoon screenshot 4, open larger"><img src="img/tt-4.webp" alt="Ice Tea Tycoon gameplay screenshot 4" loading="lazy"></button></div>
 </div>
-<details class="more"><summary>Read what I built in Ice Tea Tycoon</summary><div class="more-in"><div><h4>Demand model</h4><p>Each day’s customer count comes from weather, price, popularity and advertising, with price sensitivity that rises sharply and advertising that has diminishing returns.</p></div><div><h4>Customers</h4><p>NavMesh customers walk up, join the queue, check the price, buy, and react to how good the recipe is.</p></div><div><h4>Trash combo</h4><p>Clearing trash in a streak builds a combo that triggers a rush of extra customers.</p></div><div><h4>Balancing tool</h4><p>A tool that scored all 1,400 recipe combinations, used to tune recipe rewards and pricing.</p></div></div></details>
+<div class="more"><h4 class="more-h">What I built in Ice Tea Tycoon</h4><div class="more-in"><div><h4>Demand model</h4><p>Each day’s customer count comes from weather, price, popularity and advertising, with price sensitivity that rises sharply and advertising that has diminishing returns.</p></div><div><h4>Customers</h4><p>NavMesh customers walk up, join the queue, check the price, buy, and react to how good the recipe is.</p></div><div><h4>Trash combo</h4><p>Clearing trash in a streak builds a combo that triggers a rush of extra customers.</p></div><div><h4>Balancing tool</h4><p>A tool that scored all 1,400 recipe combinations, used to tune recipe rewards and pricing.</p></div></div></div>
 </div></section>
 
-<div class="sec-title" id="tools"><div class="wrap"><h2>Unity tools</h2></div></div>
+<div class="sec-title fx tools-h" id="tools"><div class="wrap"><h2 class="t-title"><span class="fit">Unity tools<span class="box" aria-hidden="true"><span class="tag">Box Collider</span><i class="a" style="--k:0"></i><i class="b" style="--k:1"></i><i class="c" style="--k:2"></i><i class="d" style="--k:3"></i><i class="e" style="--k:4"></i><i class="f" style="--k:5"></i><i class="g" style="--k:6"></i><i class="h" style="--k:7"></i></span></span></h2><div class="tl" aria-hidden="true"><div class="tl-ruler"></div><div class="tr"><b style="--a:0%;--w:30%;--c:#7C4DCC;--j:0">Fade in</b></div><div class="tr"><b style="--a:12%;--w:38%;--c:#2F6FD0;--j:1">Slide up</b></div><div class="tr"><b style="--a:44%;--w:26%;--c:#1E8C82;--j:2">Widen</b></div><div class="tr"><b style="--a:66%;--w:30%;--c:#C9701E;--j:3">Punch</b></div><span class="ph"></span></div></div></div></div>
 <section class="game tool" data-game="ut" id="auto-collider"><div class="wrap">
 <div class="g-top">
 <div class="g-main"><p class="g-info">Unity editor package, version 1.3</p><h3>Auto Collider</h3><p class="g-pitch">Generates the cheapest collider that fits, in 3D and 2D</p><div class="badges"><span class="badge">Unity 6</span><span class="badge">3D and 2D</span><span class="badge">247 tests</span></div>
@@ -289,7 +354,7 @@ footer{padding:0 0 40px;color:var(--muted);font-size:14px}
 <div><ul class="pts"><li>Picks per mesh between a primitive, a convex hull, convex parts or an optimized mesh, and explains why</li><li>Own convex decomposition in Burst C#, no native plugins</li><li>Edit in the Scene view with handles, painting and snapping, one undo per edit</li><li>Collider Doctor finds physics mistakes in a scene and fixes them in one click</li></ul><p class="g-foot">Unity 6, C#, Burst, UPM package</p></div>
 <div class="shots"><button type="button" class="shot" data-full="img/ac-2d.webp" aria-label="Auto Collider fitting 2D colliders to sprites, open larger"><img src="img/ac-t1.webp" alt="Auto Collider fitting 2D colliders to sprites" loading="lazy"></button><button type="button" class="shot" data-full="img/ac-key.webp" aria-label="Auto Collider edit tool on a 3D collider, open larger"><img src="img/ac-t2.webp" alt="Auto Collider edit tool on a 3D collider" loading="lazy"></button></div>
 </div>
-<details class="more"><summary>Read what Auto Collider does</summary><div class="more-in"><div><h4>Generate</h4><p>Select your props and press Shift+Alt+C. The Auto strategy chooses per mesh: a primitive when one fits, a convex hull for convex shapes, convex parts for concave shapes on moving bodies and an optimized mesh for static ones. A batch of 1,000 props takes a couple of seconds and undoes in one step.</p></div><div><h4>Optimize</h4><p>The Mesh Collider Optimizer analyzes existing mesh colliders, shows an error heatmap and simplifies them. Originals are kept, so you can always restore them.</p></div><div><h4>Edit in the Scene view</h4><p>An edit tool with face handles, move, rotate, vertex snapping, mirror and merge, plus a paint mode that turns painted triangles into a collider. Every operation is one undo step.</p></div><div><h4>2D, runtime and checks</h4><p>Sprites are traced from their pixels, tilemaps become one baked polygon, and a Collider Group reports which part of an object was hit. Collider Doctor scans for mistakes that break or slow down physics.</p></div></div></details>
+<div class="more"><h4 class="more-h">What Auto Collider does</h4><div class="more-in"><div><h4>Generate</h4><p>Select your props and press Shift+Alt+C. The Auto strategy chooses per mesh: a primitive when one fits, a convex hull for convex shapes, convex parts for concave shapes on moving bodies and an optimized mesh for static ones. A batch of 1,000 props takes a couple of seconds and undoes in one step.</p></div><div><h4>Optimize</h4><p>The Mesh Collider Optimizer analyzes existing mesh colliders, shows an error heatmap and simplifies them. Originals are kept, so you can always restore them.</p></div><div><h4>Edit in the Scene view</h4><p>An edit tool with face handles, move, rotate, vertex snapping, mirror and merge, plus a paint mode that turns painted triangles into a collider. Every operation is one undo step.</p></div><div><h4>2D, runtime and checks</h4><p>Sprites are traced from their pixels, tilemaps become one baked polygon, and a Collider Group reports which part of an object was hit. Collider Doctor scans for mistakes that break or slow down physics.</p></div></div></div>
 </div></section>
 <section class="game tool" data-game="ut" id="litmotion"><div class="wrap">
 <div class="g-top">
@@ -301,7 +366,7 @@ footer{padding:0 0 40px;color:var(--muted);font-size:14px}
 <div><ul class="pts"><li>Edit-mode preview that matches the game exactly</li><li>24 tween types and 14 presets</li><li>Awaitable runtime API, 390+ tests</li><li>Extension channels for your own animated properties</li></ul><p class="g-foot">Unity 6, C#, LitMotion 2, uGUI, TextMeshPro, URP</p></div>
 <div class="shots"><button type="button" class="shot" data-full="img/lt-key.webp" aria-label="Tween Player timeline with clips on tracks, open larger"><img src="img/lt-t1.webp" alt="Tween Player timeline with clips on tracks" loading="lazy"></button><button type="button" class="shot" data-full="img/lt-key.webp" aria-label="Settings of the selected Move clip, open larger"><img src="img/lt-t2.webp" alt="Settings of the selected Move clip" loading="lazy"></button></div>
 </div>
-<details class="more"><summary>Read what LitMotion Tween Editor does</summary><div class="more-in"><div><h4>Timeline</h4><p>Clips sit on tracks in the Inspector. Drag to move, pull the edges to trim, scrub, and press Play to preview in the editor without entering Play mode.</p></div><div><h4>Clip settings</h4><p>Each clip has a type, a target, values in absolute, current, relative or offset mode, timing, loops and an easing curve you can see.</p></div><div><h4>Types and presets</h4><p>24 tween types and 14 presets. A newly added step already does something visible, at a sensible size for 3D objects and UI.</p></div><div><h4>Play it from code</h4><p>One line on the Tween Player plays an animation by its ID. uGUI, TextMeshPro and URP support turn on by themselves, and your own channels plug in through extensions.</p></div></div></details>
+<div class="more"><h4 class="more-h">What LitMotion Tween Editor does</h4><div class="more-in"><div><h4>Timeline</h4><p>Clips sit on tracks in the Inspector. Drag to move, pull the edges to trim, scrub, and press Play to preview in the editor without entering Play mode.</p></div><div><h4>Clip settings</h4><p>Each clip has a type, a target, values in absolute, current, relative or offset mode, timing, loops and an easing curve you can see.</p></div><div><h4>Types and presets</h4><p>24 tween types and 14 presets. A newly added step already does something visible, at a sensible size for 3D objects and UI.</p></div><div><h4>Play it from code</h4><p>One line on the Tween Player plays an animation by its ID. uGUI, TextMeshPro and URP support turn on by themselves, and your own channels plug in through extensions.</p></div></div></div>
 </div></section>
 
 <div class="sec-title" id="more"><div class="wrap"><h2>More projects</h2></div></div>
@@ -370,7 +435,7 @@ footer{padding:0 0 40px;color:var(--muted);font-size:14px}
 })();
 (function(){
   if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;
-  var groups=document.querySelectorAll('.hl-grid,.hl-cols,.g-top,.g-mid');
+  var groups=document.querySelectorAll('.hl-grid,.hl-cols,.g-top,.g-mid,.more');
   var io=new IntersectionObserver(function(es){
     es.forEach(function(e){
       if(!e.isIntersecting)return;
@@ -378,10 +443,10 @@ footer{padding:0 0 40px;color:var(--muted);font-size:14px}
       g.querySelectorAll('.rv,.st.js').forEach(function(el){el.classList.add('in');});
       var a=g.querySelector('.art-shot');if(a)a.classList.add('scan');
     });
-  },{rootMargin:'0px 0px -12% 0px',threshold:.12});
+  },{rootMargin:'0px 0px 30% 0px',threshold:0});
   groups.forEach(function(g){
     var n=0,k=0;
-    g.querySelectorAll('.hl-item,.sub-h,.rows li,.skills > div,.g-main > *,.art > .key,.art-shot,.pts li,.shots > *').forEach(function(el){
+    g.querySelectorAll('.hl-item,.sub-h,.rows li,.skills > div,.g-main > *,.art > .key,.art-shot,.pts li,.shots > *,.more-h,.more-in > div').forEach(function(el){
       el.classList.add('rv');el.style.setProperty('--i',Math.min(n++,9));
     });
     g.querySelectorAll('.st').forEach(function(el){
@@ -393,6 +458,14 @@ footer{padding:0 0 40px;color:var(--muted);font-size:14px}
     b.addEventListener('mouseenter',function(){b.classList.add('scan');});
     b.addEventListener('animationend',function(e){if(e.animationName==='scan')b.classList.remove('scan');});
   });
+})();
+(function(){
+  var ts=document.querySelectorAll('.sec-title.fx');
+  if(!ts.length||!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{rootMargin:'0px 0px 15% 0px',threshold:0});
+  ts.forEach(function(t){t.classList.add('armed');io.observe(t);});
 })();
 </script>
 </body>
